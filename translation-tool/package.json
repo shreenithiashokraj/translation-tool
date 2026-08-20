@@ -1,0 +1,15 @@
+{
+  "name": "lingua-bridge-translation-tool",
+  "version": "1.0.0",
+  "description": "CodeAlpha AI Internship - Task 1: Language Translation Tool",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix backend",
+    "dev": "concurrently -n BACKEND,FRONTEND -c green,cyan \"npm run dev --prefix backend\" \"npx http-server frontend -p 5500 -c-1\"",
+    "start": "concurrently -n BACKEND,FRONTEND -c green,cyan \"npm start --prefix backend\" \"npx http-server frontend -p 5500 -c-1\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "http-server": "^14.1.1"
+  }
+}

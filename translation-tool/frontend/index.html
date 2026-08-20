@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lingua Bridge — Language Translation Tool</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Lingua<em>Bridge</em></span>
+    </div>
+    <div class="topbar-status" id="apiStatus">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Checking server…</span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="hero">
+      <p class="eyebrow">Task 01 · CodeAlpha AI Internship</p>
+      <h1>Say it once.<br>Read it everywhere.</h1>
+      <p class="hero-sub">Type a passage, pick where it's coming from and where it's going, and watch the bridge carry it across the language gap.</p>
+    </section>
+
+    <section class="bridge-card" aria-label="Translation panel">
+
+      <div class="lang-row">
+        <div class="lang-select-wrap">
+          <label for="sourceLang">From</label>
+          <select id="sourceLang"></select>
+        </div>
+
+        <button class="swap-btn" id="swapBtn" title="Swap languages" aria-label="Swap languages">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 8H18M18 8L14 4M18 8L14 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 16H6M6 16L10 12M6 16L10 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="lang-select-wrap">
+          <label for="targetLang">To</label>
+          <select id="targetLang"></select>
+        </div>
+      </div>
+
+      <div class="panes">
+        <div class="pane">
+          <textarea id="sourceText" maxlength="500" placeholder="Start typing here…"></textarea>
+          <div class="pane-foot">
+            <span class="char-count"><span id="charCount">0</span> / 500</span>
+            <button class="ghost-btn" id="clearBtn" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="pane pane-result">
+          <div class="pane-scroll">
+            <p id="resultText" class="result-placeholder">Your translation will land here.</p>
+          </div>
+          <div class="pane-foot">
+            <span class="provider-tag" id="providerTag"></span>
+            <div class="result-actions">
+              <button class="ghost-btn" id="copyBtn" type="button">Copy</button>
+              <button class="ghost-btn" id="speakBtn" type="button">🔊 Listen</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button class="stamp-btn" id="translateBtn" type="button">
+          <span>Translate</span>
+        </button>
+        <p class="error-msg" id="errorMsg" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="footnote">
+      <p>Powered by the free MyMemory Translation API — no key required to run this project. Swap in Google Cloud Translation any time via <code>.env</code>.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
